@@ -154,7 +154,6 @@ if __name__ == '__main__':
           exit(0)
     else:
         logger.info("Reranking papers...")
-        papers = rerank_paper(papers, corpus)
         if config.use_llm_api:
             logger.info("Using OpenAI API as global LLM.")
             llm_instance = LLM(use_llm_api=True, api_key=config.openai_api_key, base_url=config.openai_api_base, model=config.model_name, lang=config.language)
@@ -162,7 +161,7 @@ if __name__ == '__main__':
             logger.info("Using Local LLM as global LLM.")
             llm_instance = LLM(use_llm_api=False, lang=config.language)
 
-        papers = rerank_paper(papers, corpus, llm_instance)
+        papers = rerank_paper(papers, corpus)
         if config.max_paper_num != -1:
             papers = papers[:config.max_paper_num]
 
